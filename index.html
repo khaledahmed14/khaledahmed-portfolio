@@ -600,8 +600,317 @@
   }
 
 </style>
+
+<!-- ================= INTRO ANIMATION (temporary, removed after first play) ================= -->
+<style id="kx-intro-styles">
+  #kx-intro{
+    position:fixed; inset:0; z-index:2147483647;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    background-color:#0A1633;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(59,130,246,.45), transparent 52%),
+      radial-gradient(circle at 82% 85%, rgba(6,182,212,.35), transparent 52%),
+      linear-gradient(160deg, #0B1B3E 0%, #0A1633 48%, #081027 100%),
+      radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px);
+    background-size:auto,auto,auto,26px 26px;
+    background-position:0 0,0 0,0 0,0 0;
+    opacity:1; transition:opacity .55s ease;
+  }
+  #kx-intro.kx-fadeout{ opacity:0; }
+
+  .kx-frame{
+    position:relative;
+    width:min(600px,84vw);
+    aspect-ratio:16/10;
+    border-radius:16px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(59,130,246,.08);
+    overflow:hidden;
+    opacity:0; transform:scale(.94);
+    animation:kxFrameIn .7s cubic-bezier(.16,.8,.24,1) forwards;
+    transition:transform .75s cubic-bezier(.6,0,.85,.2), opacity .6s ease .1s, box-shadow .5s ease, border-color .5s ease;
+  }
+  @keyframes kxFrameIn{ to{ opacity:1; transform:scale(1); } }
+  #kx-intro[data-stage="transition"] .kx-frame{ transform:scale(18); opacity:0; }
+
+  .kx-bar{ position:relative; height:32px; display:flex; align-items:center; gap:6px; padding:0 12px;
+    border-bottom:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03); }
+  .kx-dot{ width:8px; height:8px; border-radius:50%; opacity:.85; }
+  .kx-dot-r{ background:#f87171; } .kx-dot-y{ background:#fbbf24; } .kx-dot-g{ background:#34d399; }
+  .kx-address{ flex:1; height:16px; margin-left:8px; border-radius:5px; background:rgba(255,255,255,.08);
+    display:flex; align-items:center; padding:0 8px; overflow:hidden; white-space:nowrap;
+    font:500 9px/1 'JetBrains Mono',monospace; color:rgba(224,242,254,.65); }
+
+  .kx-canvas{ position:relative; height:calc(100% - 32px); padding:20px 22px 18px; display:flex; flex-direction:column; gap:14px; }
+
+  .kx-nav{ position:relative; display:flex; align-items:center; justify-content:space-between; }
+  .kx-nav-items{ display:flex; gap:8px; }
+  .kx-chip{ display:block; height:8px; border-radius:2px; border:1.5px dashed rgba(147,197,253,.75); background:rgba(147,197,253,.05);
+    transition:all .5s cubic-bezier(.4,0,.2,1); }
+  .kx-logo{ width:30px; }
+  .kx-nav-item{ width:34px; }
+
+  .kx-hero{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:9px; padding-top:2px; }
+  .kx-bar-line{ display:block; height:9px; border-radius:2px; border:1.5px dashed rgba(147,197,253,.75); background:rgba(147,197,253,.05);
+    transition:all .5s cubic-bezier(.4,0,.2,1); }
+  .kx-title{ width:60%; height:15px; }
+  .kx-sub{ width:42%; }
+  .kx-cta{ position:relative; display:block; width:82px; height:24px; border-radius:6px; margin-top:2px;
+    border:1.5px dashed rgba(147,197,253,.85); background:rgba(147,197,253,.08);
+    transition:all .5s cubic-bezier(.4,0,.2,1), transform .25s ease, box-shadow .3s ease; }
+  .kx-cta.kx-hovered{ transform:scale(1.08); box-shadow:0 10px 24px -8px rgba(37,99,235,.7); }
+
+  .kx-grid{ display:flex; gap:10px; margin-top:auto; }
+  .kx-card{ position:relative; flex:1; height:58px; border-radius:8px; border:1.5px dashed rgba(147,197,253,.7); background:rgba(147,197,253,.04);
+    transition:all .5s cubic-bezier(.4,0,.2,1), transform .3s ease, box-shadow .3s ease; }
+  .kx-card.kx-lift{ transform:translateY(-7px); box-shadow:0 14px 26px -10px rgba(0,0,0,.55); }
+  .kx-card.kx-component{ box-shadow:0 0 0 2px rgba(56,189,248,.55), 0 12px 26px -12px rgba(0,0,0,.5); transform:translateY(-2px); }
+  .kx-card.kx-component:nth-child(2){ transition-delay:.06s; }
+  .kx-card.kx-component:nth-child(3){ transition-delay:.12s; }
+
+  /* structure stage: monochrome solid elements, HTML skeleton */
+  #kx-intro[data-stage="structure"] .kx-chip,
+  #kx-intro[data-stage="structure"] .kx-bar-line,
+  #kx-intro[data-stage="structure"] .kx-cta,
+  #kx-intro[data-stage="structure"] .kx-card{
+    border-style:solid; border-color:rgba(255,255,255,.38); background:rgba(255,255,255,.09); border-radius:4px;
+  }
+
+  /* style / interact / components / website stages: real brand colors, CSS applied */
+  #kx-intro[data-stage="style"] .kx-logo,
+  #kx-intro[data-stage="interact"] .kx-logo,
+  #kx-intro[data-stage="components"] .kx-logo,
+  #kx-intro[data-stage="website"] .kx-logo{
+    border:none; border-radius:5px; background:linear-gradient(135deg,#2563EB,#0EA5E9);
+  }
+  #kx-intro[data-stage="style"] .kx-nav-item,
+  #kx-intro[data-stage="interact"] .kx-nav-item,
+  #kx-intro[data-stage="components"] .kx-nav-item,
+  #kx-intro[data-stage="website"] .kx-nav-item{
+    border:none; border-radius:3px; background:rgba(255,255,255,.24);
+  }
+  #kx-intro[data-stage="style"] .kx-title,
+  #kx-intro[data-stage="interact"] .kx-title,
+  #kx-intro[data-stage="components"] .kx-title,
+  #kx-intro[data-stage="website"] .kx-title{
+    border:none; border-radius:3px; background:rgba(255,255,255,.85);
+  }
+  #kx-intro[data-stage="style"] .kx-sub,
+  #kx-intro[data-stage="interact"] .kx-sub,
+  #kx-intro[data-stage="components"] .kx-sub,
+  #kx-intro[data-stage="website"] .kx-sub{
+    border:none; border-radius:3px; background:rgba(255,255,255,.42);
+  }
+  #kx-intro[data-stage="style"] .kx-cta,
+  #kx-intro[data-stage="interact"] .kx-cta,
+  #kx-intro[data-stage="components"] .kx-cta,
+  #kx-intro[data-stage="website"] .kx-cta{
+    border:none; background:linear-gradient(135deg,#2563EB,#0EA5E9);
+    box-shadow:0 8px 20px -8px rgba(37,99,235,.65);
+  }
+  #kx-intro[data-stage="style"] .kx-card,
+  #kx-intro[data-stage="interact"] .kx-card,
+  #kx-intro[data-stage="components"] .kx-card,
+  #kx-intro[data-stage="website"] .kx-card{
+    border:1px solid rgba(255,255,255,.18);
+    background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+    box-shadow:0 12px 26px -14px rgba(0,0,0,.55);
+  }
+
+  /* design-stage-only accents: selection handles + alignment guides + tag hints */
+  .kx-handle{ position:absolute; width:8px; height:8px; background:#7dd3fc; border-radius:1px; opacity:0;
+    box-shadow:0 0 6px rgba(125,211,252,.7); transition:opacity .3s ease; }
+  .kx-h-tl{ top:-4px; left:-4px; } .kx-h-tr{ top:-4px; right:-4px; }
+  .kx-h-bl{ bottom:-4px; left:-4px; } .kx-h-br{ bottom:-4px; right:-4px; }
+  #kx-intro[data-stage="design"] .kx-handle{ opacity:1; }
+
+  .kx-guide{ position:absolute; background:rgba(125,211,248,.55); opacity:0; transition:opacity .35s ease; }
+  .kx-guide-v{ top:0; bottom:0; left:50%; width:1px; } .kx-guide-h{ left:0; right:0; top:50%; height:1px; }
+  #kx-intro[data-stage="design"] .kx-guide{ opacity:.7; }
+
+  [data-html-tag]::before{
+    content:attr(data-html-tag); position:absolute; top:-13px; left:0;
+    font:600 8px/1 'JetBrains Mono',monospace; color:#93c5fd; white-space:nowrap;
+    opacity:0; transition:opacity .35s ease;
+  }
+  #kx-intro[data-stage="structure"] [data-html-tag]::before{ opacity:1; }
+
+  .kx-cursor{
+    position:absolute; left:68%; top:28%; width:11px; height:11px;
+    border-radius:50% 50% 50% 0; background:#7dd3fc; box-shadow:0 0 0 5px rgba(125,211,252,.25), 0 0 10px rgba(125,211,252,.6);
+    transform:rotate(-45deg); opacity:1;
+    transition:left .6s cubic-bezier(.4,0,.2,1), top .6s cubic-bezier(.4,0,.2,1), opacity .4s ease;
+    animation:kxCursorIdle 2.2s ease-in-out infinite;
+  }
+  @keyframes kxCursorIdle{ 0%,100%{ margin:0; } 50%{ margin:-2px 0 0 3px; } }
+
+  .kx-badge{
+    position:absolute; top:9px; right:12px; z-index:2;
+    font:600 9px/1 'JetBrains Mono',monospace; letter-spacing:.04em; color:#bae6fd;
+    background:rgba(56,189,248,.2); border:1px solid rgba(125,211,252,.5);
+    padding:4px 8px; border-radius:999px; opacity:0; transform:translateY(-4px);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  #kx-intro[data-stage="components"] .kx-badge{ opacity:1; transform:translateY(0); }
+
+  .kx-label{
+    margin-top:18px; font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase;
+    color:rgba(224,242,254,.9); padding:6px 14px; border:1px solid rgba(147,197,253,.35);
+    border-radius:999px; background:rgba(147,197,253,.1); opacity:0; transform:translateY(6px);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .kx-label.kx-show{ opacity:1; transform:translateY(0); }
+
+  /* final "Website is ready." moment — frame settles out of view, message fades in/out, then the existing reveal transition plays */
+  #kx-intro[data-stage="ready"] .kx-frame{ opacity:0; transform:scale(.96); }
+  #kx-intro[data-stage="ready"] .kx-label{ opacity:0; }
+
+  .kx-ready{
+    position:absolute; inset:0; z-index:5;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity .45s ease;
+  }
+  .kx-ready.kx-show{ opacity:1; }
+  .kx-ready span{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:clamp(15px, 2.1vw, 19px);
+    letter-spacing:.01em;
+    color:rgba(248,250,252,.95);
+    text-shadow:0 0 22px rgba(59,130,246,.35);
+  }
+
+  @media (max-width:520px){
+    .kx-frame{ width:88vw; }
+    .kx-title{ height:13px; } .kx-card{ height:50px; }
+  }
+</style>
 </head>
 <body>
+<!-- ================= INTRO ANIMATION OVERLAY (temporary — fully removed from DOM after it plays) ================= -->
+<div id="kx-intro" data-stage="design" aria-hidden="true">
+  <div class="kx-frame" id="kxFrame">
+    <div class="kx-bar">
+      <span class="kx-dot kx-dot-r"></span>
+      <span class="kx-dot kx-dot-y"></span>
+      <span class="kx-dot kx-dot-g"></span>
+      <div class="kx-address"><span id="kxAddress"></span></div>
+    </div>
+    <div class="kx-canvas">
+      <div class="kx-nav" data-html-tag="&lt;nav&gt;">
+        <span class="kx-chip kx-logo"></span>
+        <div class="kx-nav-items">
+          <span class="kx-chip kx-nav-item"></span>
+          <span class="kx-chip kx-nav-item"></span>
+          <span class="kx-chip kx-nav-item"></span>
+        </div>
+      </div>
+      <div class="kx-hero" data-html-tag="&lt;header&gt;">
+        <span class="kx-bar-line kx-title"></span>
+        <span class="kx-bar-line kx-sub"></span>
+        <span class="kx-cta" data-html-tag="&lt;button&gt;"></span>
+      </div>
+      <div class="kx-grid">
+        <div class="kx-card" data-html-tag="&lt;article&gt;"></div>
+        <div class="kx-card"></div>
+        <div class="kx-card"></div>
+      </div>
+    </div>
+    <span class="kx-handle kx-h-tl"></span>
+    <span class="kx-handle kx-h-tr"></span>
+    <span class="kx-handle kx-h-bl"></span>
+    <span class="kx-handle kx-h-br"></span>
+    <div class="kx-guide kx-guide-v"></div>
+    <div class="kx-guide kx-guide-h"></div>
+    <div class="kx-badge">⧉ reusable ×3</div>
+    <div class="kx-cursor" id="kxCursor"></div>
+  </div>
+  <div class="kx-label" id="kxLabel">Figma</div>
+  <div class="kx-ready" id="kxReady"><span>Website is ready.</span></div>
+</div>
+<script>
+(function(){
+  var overlay = document.getElementById("kx-intro");
+  if(!overlay) return;
+
+  function cleanup(){
+    if(overlay && overlay.parentNode){ overlay.remove(); }
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  }
+
+  var reduced = false;
+  try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+
+  if(reduced){
+    setTimeout(function(){
+      overlay.classList.add("kx-fadeout");
+      setTimeout(cleanup, 450);
+    }, 450);
+    return;
+  }
+
+  var label = document.getElementById("kxLabel");
+  var ready = document.getElementById("kxReady");
+  var address = document.getElementById("kxAddress");
+  var cursor = document.getElementById("kxCursor");
+  var cta = overlay.querySelector(".kx-cta");
+  var cards = overlay.querySelectorAll(".kx-card");
+
+  function setStage(stage, labelText){
+    overlay.setAttribute("data-stage", stage);
+    if(!label) return;
+    if(labelText){
+      label.classList.remove("kx-show");
+      setTimeout(function(){
+        label.textContent = labelText;
+        label.classList.add("kx-show");
+      }, 110);
+    } else {
+      label.classList.remove("kx-show");
+    }
+  }
+
+  var timers = [];
+  function schedule(fn, delay){ timers.push(setTimeout(fn, delay)); }
+
+  schedule(function(){ setStage("structure", "HTML"); }, 900);
+  schedule(function(){ setStage("style", "CSS"); }, 1700);
+  schedule(function(){
+    setStage("interact", "JavaScript");
+    if(cta) cta.classList.add("kx-hovered");
+    if(cards[1]) cards[1].classList.add("kx-lift");
+    if(cursor){ cursor.style.left = "62%"; cursor.style.top = "56%"; }
+  }, 2500);
+  schedule(function(){
+    setStage("components", "React");
+    if(cards[1]) cards[1].classList.remove("kx-lift");
+    if(cta) cta.classList.remove("kx-hovered");
+    cards.forEach(function(c){ c.classList.add("kx-component"); });
+  }, 3300);
+  schedule(function(){
+    setStage("website", "");
+    if(address) address.textContent = "khaled.dev";
+    if(cursor) cursor.style.opacity = "0";
+    cards.forEach(function(c){ c.classList.remove("kx-component"); });
+  }, 4150);
+  schedule(function(){
+    setStage("ready", "");
+    if(ready) ready.classList.add("kx-show");
+  }, 4800);
+  schedule(function(){
+    if(ready) ready.classList.remove("kx-show");
+  }, 5350);
+  schedule(function(){ setStage("transition", ""); }, 5650);
+  schedule(cleanup, 6400);
+})();
+</script>
+
 <div id="root"></div>
 
 <script>/**
